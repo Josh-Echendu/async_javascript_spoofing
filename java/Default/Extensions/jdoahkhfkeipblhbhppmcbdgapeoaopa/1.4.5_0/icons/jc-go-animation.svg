@@ -1,0 +1,134 @@
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none">
+			<defs>
+				<path
+					id="brandmarkCloud"
+					d="
+						M 59.8958 123.586 C 60.4884 123.941 61.0811 124.059
+						61.6737 124.059 H 62.3848 C 62.5626 124 62.7108 123.941
+						62.859 123.882 C 63.0071 123.822 63.1553 123.763
+						63.333 123.704 C 94.2834 110.975 97.0454 78.297
+						97.2341 69.5539 C 98.9803 68.9352 100.794 68.4542
+						102.661 68.1239 C 116.445 65.6855 130.311 71.9622
+						137.515 83.9012 C 145.681 81.434 154.536 82.8747
+						161.486 87.8006 C 168.436 92.727 172.694 100.581
+						173.014 109.063 C 175.213 108.474 177.481 108.176
+						179.759 108.176 C 194.065 108.185 205.658 119.722
+						205.658 133.95 C 205.658 148.178 194.065 159.715
+						179.759 159.725 C 179.739 159.725 179.719 159.724
+						179.699 159.724 C 179.66 159.723 179.62 159.722
+						179.581 159.72 C 179.533 159.719 179.485 159.717
+						179.436 159.716 L 179.439 159.725 H 162.181 H 40.5806 L 40.5833 159.716 C 40.5342 159.717 40.4855 159.719
+						40.4368 159.72 C 40.3782 159.722 40.3196 159.725
+						40.2605 159.725 C 29.8153 159.725 20.3911 153.489
+						16.3562 143.907 C 12.3213 134.325 14.4645 123.271
+						21.7923 115.868 C 26.5193 111.093 32.8077 108.439
+						39.2788 108.194 C 44.1435 114.297 50.7974 119.801
+						59.8958 123.586 Z
+					"
+				/>
+
+				<path
+					id="avatar"
+					d="
+						M 99 160 H 162.181 C 161.436 151.147 152.537 143.843
+						139.945 140.455 C 146.43 134.08 148.401 124.44
+						144.936 116.052 C 141.471 107.663 133.255 102.187
+						124.137 102.187 C 115.018 102.187 106.802 107.663
+						103.337 116.052 C 99.8716 124.44 101.843 134.08
+						108.328 140.455 C 95.8859 143.907 86.855 151.017
+						86 160 Z
+					"
+				/>
+
+				<mask id="brandmarkMask">
+					<use
+						href="#brandmarkCloud"
+						fill="white"
+					/>
+
+					<use
+						href="#avatar"
+						fill="black"
+						opacity="1"
+					/>
+				</mask>
+
+				<linearGradient id="shieldGradientLight">
+					<stop offset="0%" stop-color="#FFBE40">
+						<animate
+							attributeName="offset"
+							values="-2; 1"
+							dur="1.25s"
+							repeatCount="indefinite"
+						/>
+					</stop>
+					<stop offset="50%" stop-color="#ffd37b">
+						<animate
+							attributeName="offset"
+							values="-1.5; 1.5"
+							dur="1.25s"
+							repeatCount="indefinite"
+						/>
+					</stop>
+					<stop offset="100%" stop-color="#FFBE40">
+						<animate
+							attributeName="offset"
+							values="-1; 2"
+							dur="1.25s"
+							repeatCount="indefinite"
+						/>
+					</stop>
+				</linearGradient>
+
+				<linearGradient id="shieldGradientDark">
+					<stop offset="0%" stop-color="#FFA800">
+						<animate
+							attributeName="offset"
+							values="-2; 1"
+							dur="1.25s"
+							repeatCount="indefinite"
+
+						/>
+					</stop>
+					<stop offset="50%" stop-color="#ffcc65">
+						<animate
+							attributeName="offset"
+							values="-1.5; 1.5"
+							dur="1.25s"
+							repeatCount="indefinite"
+						/>
+					</stop>
+					<stop offset="100%" stop-color="#FFA800">
+						<animate
+							attributeName="offset"
+							values="-1; 2"
+							dur="1.25s"
+							repeatCount="indefinite"
+						/>
+					</stop>
+				</linearGradient>
+			</defs>
+
+			<use
+				href="#brandmarkCloud" 
+				mask="url(#brandmarkMask)"
+				fill="#0E9995"
+			/>
+
+			<path
+				fill="url(#shieldGradientLight)"
+				d="
+					M33.2227 70.1011C33.3412 78.2658 35.9488 105.363
+					61.669 116.723C87.3893 105.363 89.997 78.3842
+					90.1153 70.1011L61.669 60.2798L33.2227 70.1011Z
+				"
+			/>
+
+			<path
+				fill="url(#shieldGradientDark)"
+				d="
+					M90.1231 70.1011C90.0048 78.3842 87.3971 105.363
+					61.6768 116.723V60.2798L90.1231 70.1011Z
+				"
+			/>
+		</svg>

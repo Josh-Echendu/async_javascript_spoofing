@@ -1,0 +1,115 @@
+// So in plain English:
+
+// 👉 Every time a node gets appended, the JS engine thinks it’s still calling Node.prototype.appendChild, but actually it hits the Proxy first.
+// 👉 The Proxy lets you “sit in the middle,” inspect the call (thisArg, args), then forward it to the real implementation.
+// 👉 That’s how you can “spy” or “hook” into every new <iframe> (or any element) being attached.
+
+
+// const origAppend = Node.prototype.appendChild;
+
+// Here, origAppend is a function:
+
+// function appendChild(childNode) {
+//   // internal browser logic that attaches a node
+// }
+
+
+
+// Yes 👍, exactly — you’re on the right track. Let me break it down **atom-level** for you:
+
+// ---
+
+// ### 1. `Node.prototype.appendChild`
+
+// This is the **built-in DOM method** every node (`<div>`, `<p>`, `<iframe>`, etc.) inherits from `Node.prototype`.
+
+// Its **true internal signature** is something like:
+
+// ```js
+// Node.prototype.appendChild(childNode: Node) → Node
+// ```
+
+// But JavaScript doesn’t show you the hidden arguments. Behind the scenes, when you call:
+
+// ```js
+// parent.appendChild(child);
+// ```
+
+// it is **desugared** by the JS engine into something like:
+
+// ```js
+// Node.prototype.appendChild.call(parent, child);
+// ```
+
+// ---
+
+// ### 2. Why 2 arguments?
+
+// * **thisArg** → the **parent node** (the element you’re appending into).
+//   Example: `<div id="box"></div>` is the parent.
+// * **args\[0]** → the **child node** (the new element you’re appending).
+//   Example: `<p>Hello</p>` is the child.
+
+// So internally:
+
+// ```js
+// parent.appendChild(child);
+// ```
+
+// is equivalent to:
+
+// ```js
+// origAppend.call(parent, child);
+// ```
+
+// That’s why in the proxy:
+
+// ```js
+// apply(target, thisArg, args) {
+//   // thisArg = parent node
+//   // args[0] = child node
+//   return Reflect.apply(target, thisArg, args);
+// }
+// ```
+
+// ---
+
+// ### 3. Why it “just works” without `this` in the source code?
+
+// Even though the code of `appendChild` itself **does not explicitly write `this`**, the **DOM spec defines it as an instance method**.
+// So when you invoke it on an object (`div.appendChild(...)`), the JS engine binds the `div` as the `thisArg`.
+
+// That’s why `origAppend` alone is useless if you call it like:
+
+// ```js
+// origAppend(child);
+// ```
+
+// You’ll get an error, because there is no `this` (no parent node).
+// But if you call it properly:
+
+// ```js
+// origAppend.call(parent, child);
+// ```
+
+// now it knows the `thisArg` (the parent node).
+
+// ---
+
+// ### 4. Analogy
+
+// Think of it like a **copy machine** (the function `origAppend`):
+
+// * The copy machine doesn’t know where to put the paper (`child node`) unless you tell it **whose desk** (`thisArg`) to put it on.
+// * That’s why `thisArg` is always required internally for methods like `appendChild`.
+
+// ---
+
+// ✅ So yes — **every time you add a node, internally the JS engine calls `Node.prototype.appendChild` with 2 arguments:**
+
+// * The parent node as `thisArg`
+// * The new child node as `args[0]`
+
+// ---
+
+// Do you want me to **show you a hacky experiment** in the browser console that proves `appendChild` fails if you don’t supply `thisArg`?

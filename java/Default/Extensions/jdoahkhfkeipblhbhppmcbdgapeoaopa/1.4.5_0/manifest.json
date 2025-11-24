@@ -1,0 +1,40 @@
+{
+   "action": {
+      "default_popup": "popup/index.html",
+      "default_title": "JumpCloud Go™"
+   },
+   "background": {
+      "service_worker": "serviceWorker.js"
+   },
+   "content_scripts": [ {
+      "exclude_matches": [ "https://*.jumpcloud.com/*", "https://*.jumpcloud.local/*", "https://*.jumpcloud.protectlocal/*", "https://*.jclabs.dev/*", "https://*.jcplatform.dev/*", "http://127.0.0.1/*", "http://localhost/*" ],
+      "js": [ "/saasManagementContent.js" ],
+      "matches": [ "*://*/*" ]
+   }, {
+      "exclude_matches": [ "https://*.jumpcloud.com/*", "https://*.jumpcloud.local/*", "https://*.jumpcloud.protectlocal/*", "https://*.jclabs.dev/*", "https://*.jcplatform.dev/*", "http://127.0.0.1/*", "http://localhost/*" ],
+      "js": [ "/saasAccessRestrictionContent.js" ],
+      "matches": [ "*://*/*" ],
+      "run_at": "document_start"
+   } ],
+   "description": "JumpCloud Go™ enables faster, safer, seamless user authentication. Enhance security and productivity without compromise.",
+   "externally_connectable": {
+      "matches": [ "https://*.jumpcloud.com/*", "https://*.jumpcloud.local/*", "https://*.jumpcloud.protectlocal/*", "https://*.jclabs.dev/*", "https://*.jcplatform.dev/*", "http://127.0.0.1:5500/*", "http://localhost:5500/*" ]
+   },
+   "host_permissions": [ "https://*/" ],
+   "icons": {
+      "128": "icons/logo_128.png",
+      "16": "icons/logo_16.png",
+      "32": "icons/logo_32.png",
+      "48": "icons/logo_48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArW4fr+gCIH519aSdQVu2mLugWa9bUOqwL6/OYGhxso4XGudqORiYTWKp8FK6SYX1yCq98fW2StxqLF2DC+PYoX8VYx5MIx7tV+wraPNKvdZhLkRbl0Df0YszWRDThU1XGYc1wUirnOCWvQKLG/B5T5wan5Kxa16xqLpP07wD2daXfVL0sGZO5XXFEu3nlLmOsvqXRpnto7WUDwHQmMo+idCU2LfUWRYFAPWjOvx23CugU51G4mGuYxhk1tXk/VJTeBQNaRXmcIxje+FhIplsrwvsPCqWdXCkukcRkAl0rxxaZAsgjYWOJcVIMC3yUI4Nh/6aOMhgDPvEobLnlu+T3wIDAQAB",
+   "manifest_version": 3,
+   "name": "JumpCloud Go™",
+   "oauth2": {
+      "client_id": "296541653484-qlullor7ps6qr2j1rdi7g47e9nlcblvs.apps.googleusercontent.com",
+      "scopes": [ "openid", "email" ]
+   },
+   "permissions": [ "activeTab", "cookies", "nativeMessaging", "scripting", "storage", "webRequest", "alarms", "identity" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "1.4.5"
+}

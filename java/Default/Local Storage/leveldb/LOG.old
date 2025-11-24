@@ -1,0 +1,6 @@
+2025/10/13-17:23:59.835 c3cca2 Reusing MANIFEST /Users/joshua.echendu/Documents/pydoll/javascript_spoofing/java/Default/Local Storage/leveldb/MANIFEST-000001
+2025/10/13-17:23:59.838 c3cca2 Recovering log #859
+2025/10/13-17:23:59.839 c3cca2 Reusing old log /Users/joshua.echendu/Documents/pydoll/javascript_spoofing/java/Default/Local Storage/leveldb/000859.log 
+2025/10/13-17:24:59.777 c3cca5 Level-0 table #864: started
+2025/10/13-17:24:59.783 c3cca5 Level-0 table #864: 11007 bytes OK
+2025/10/13-17:24:59.786 c3cca5 Delete type=0 #859

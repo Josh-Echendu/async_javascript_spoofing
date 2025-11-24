@@ -1,0 +1,73 @@
+look at this syllabus: 📚 BEGINNER (Days 1-3)
+Basic HTTP/2 GET/POST requests - Simple API calls
+
+Connection pooling & session management - Reusing connections
+
+Headers & authentication (Bearer tokens, API keys)
+
+Query parameters & URL building - Dynamic request construction
+
+Response handling (JSON, text, binary data)
+
+⚡ INTERMEDIATE (Days 4-7)
+Concurrent requests with asyncio.gather() - Parallel API calls
+
+Error handling & status codes - Robust production code
+
+Timeouts & retry strategies - Network resilience
+
+File uploads/downloads - Binary data streaming
+
+Custom headers & middleware - Request/response modification
+
+🔥 ADVANCED (Days 8-14)
+HTTP/2 multiplexing optimization - Max connections tuning
+
+Rate limiting patterns - Respecting API limits
+
+Circuit breaker implementation - Failure prevention
+
+Connection keep-alive strategies - Performance tuning
+
+SSL/TLS configuration - Custom certificates & verification
+
+🎯 EXPERT (Days 15-20)
+Custom transport layers - Proxy, SOCKS, custom DNS
+
+Request/response interceptors - Logging, monitoring, metrics
+
+Streaming responses - Handling large datasets
+
+WebSocket integration with HTTP/2 - Real-time + REST combo
+
+Performance benchmarking & profiling - Micro-optimizations
+
+
+DNS: your resolver (ISP DNS) can leak queries.
+
+WebRTC: reveals local IPs in browsers.
+
+Browser JS: geolocation API or fingerprinting (canvas, fonts, etc).
+
+Headers or X-Forwarded-For from misconfigured proxies.
+
+
+
+
+What actually stops the site from knowing your ISP/location
+
+Use a proxy, VPN, or Tor — the site sees the proxy/VPN IP (and that provider’s ASN) instead of your ISP.
+
+Residential proxies give IPs that look like normal home ISP IPs in another location.
+
+Data-center IPs are more detectable but still hide your ISP.
+
+Use SOCKS5 (or HTTP proxy) with remote DNS — ensure DNS resolution happens on the proxy side, not via your ISP’s resolver. SOCKS5 typically resolves remotely when configured correctly.
+
+Use DNS-over-HTTPS / DNS-over-TLS or let the proxy handle DNS — prevents your local resolver from leaking queries.
+
+Block WebRTC and browser geolocation (if using a browser). In headless/browser automation, disable or fake WebRTC and geolocation.
+
+Avoid leaking headers: don’t forward X-Forwarded-For or other identifying headers; control User-Agent, Referer, etc.
+
+Prevent fingerprinting: if you use a browser, use proper spoofing (or use a fresh profile) — httpx clients do fewer JS leaks but lack browser context, so if the site needs JS it will detect you
